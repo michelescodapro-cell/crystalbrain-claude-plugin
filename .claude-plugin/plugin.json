@@ -1,0 +1,14 @@
+{
+  "name": "crystalbrain",
+  "version": "1.0.0",
+  "description": "Centralized memory for Claude, AI chatbots, agents and apps",
+  "author": {
+    "name": "CrystalBrain",
+    "email": "contact@crystalbrain.ai",
+    "url": "https://crystalbrain.ai"
+  },
+  "homepage": "https://crystalbrain.ai/guide",
+  "repository": "https://github.com/michelescodapro-cell/crystalbrain-claude-plugin",
+  "license": "MIT",
+  "keywords": ["memory", "long-term memory", "mcp", "knowledge", "productivity"]
+}
