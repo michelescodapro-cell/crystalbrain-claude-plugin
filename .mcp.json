@@ -6,7 +6,7 @@
     },
     "privatebrain": {
       "type": "http",
-      "url": "https://crystalbrain.ai/api/privatebrain/mcp"
+      "url": "https://crystalbrain.ai/api/privatebrain/documents/mcp"
     },
     "futurebrain": {
       "type": "http",

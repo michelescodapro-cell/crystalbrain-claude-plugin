@@ -11,7 +11,7 @@ Long-term memory for Claude. CrystalBrain keeps what you choose about yourself, 
 
 - `.mcp.json`: three MCP servers (remote, HTTPS, sign-in with OAuth), all with the same CrystalBrain account:
   - CrystalBrain, your memory: `https://crystalbrain.ai/api/mcp`
-  - [PrivateBrain](https://crystalbrain.ai/privatebrain), which puts the real values back into documents written from an anonymized file: `https://crystalbrain.ai/api/privatebrain/mcp`
+  - [PrivateBrain](https://crystalbrain.ai/privatebrain), which puts the real values back into documents written from an anonymized file: `https://crystalbrain.ai/api/privatebrain/documents/mcp`
   - [FutureBrain](https://crystalbrain.ai/futurebrain), which tests prompts on several AI models: `https://crystalbrain.ai/api/futurebrain/mcp`
 - `skills/crystalbrain-memory`: when to search, save, correct or forget a memory.
 
@@ -102,8 +102,6 @@ PrivateBrain cannot anonymize from Claude: drop your file on https://crystalbrai
 | `credits_get` | Read only. Your credits left, and the price of a swap back. |
 | `mappings_list` | Read only. Lists your saved mappings, by name and size, never their values. |
 | `swap_back` | Spends credits (15 per 1,000 words, 15 at least). Makes a link to a document with the real values put back; it opens only in your browser, signed in, for one hour. |
-| `secrets_list` | Read only. Lists the API keys you keep in PrivateBrain, by name, never their values. |
-| `secret_request` | Calls an outside API with one of those keys, only on the hosts you allowed for it. Unless you set the key to read only, the call can create, change or delete data in that service. Claude never sees the key. |
 
 ## What the FutureBrain tools can do
 
