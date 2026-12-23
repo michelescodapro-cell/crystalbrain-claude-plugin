@@ -9,7 +9,10 @@ Long-term memory for Claude. CrystalBrain keeps what you choose about yourself, 
 
 ## What this plugin contains
 
-- `.mcp.json`: the CrystalBrain MCP server, `https://crystalbrain.ai/api/mcp` (remote, HTTPS, sign-in with OAuth).
+- `.mcp.json`: three MCP servers (remote, HTTPS, sign-in with OAuth), all with the same CrystalBrain account:
+  - CrystalBrain, your memory: `https://crystalbrain.ai/api/mcp`
+  - [PrivateBrain](https://crystalbrain.ai/privatebrain), which puts the real values back into documents written from an anonymized file: `https://crystalbrain.ai/api/privatebrain/mcp`
+  - [FutureBrain](https://crystalbrain.ai/futurebrain), which tests prompts on several AI models: `https://crystalbrain.ai/api/futurebrain/mcp`
 - `skills/crystalbrain-memory`: when to search, save, correct or forget a memory.
 
 No hooks, no commands, no agents. Claude calls a tool only when a request needs it.
@@ -18,6 +21,7 @@ No hooks, no commands, no agents. Claude calls a tool only when a request needs 
 
 1. Install the plugin.
 2. Connect CrystalBrain when Claude asks, and sign in or create an account at https://crystalbrain.ai.
+3. Optional: to use PrivateBrain or FutureBrain, connect its server too, then let AI apps use it at https://crystalbrain.ai/privatebrain/connections or https://crystalbrain.ai/futurebrain/connections (AI assistants). Until you do, its tools that need your account only answer how to turn it on. Both are for the owner of the CrystalBrain account, not for team members.
 
 ## Optional: let Claude check your memory at the start of every conversation
 
@@ -39,9 +43,9 @@ I use a memory connector (memory_search / memory_save) as my long-term memory.
 - In memory_search and memory_save, pass your model (name and version, as precisely as you know them) in the model argument.
 ```
 
-## What the tools can do
+## What the CrystalBrain tools can do
 
-Every tool works only on the memory of the account you signed in with. None of them sends email or messages, publishes anything outside CrystalBrain, makes a payment or deletes a memory or a document: what is forgotten is archived, and the account owner can restore it from the dashboard. Some tools replace text (a corrected memory, a skill saved again under the same name); they are listed below.
+Every CrystalBrain tool works only on the memory of the account you signed in with. None of them sends email or messages, publishes anything outside CrystalBrain, makes a payment or deletes a memory or a document: what is forgotten is archived, and the account owner can restore it from the dashboard. Some tools replace text (a corrected memory, a skill saved again under the same name); they are listed below.
 
 ### Read only
 
@@ -88,6 +92,29 @@ These tools change who can read or write which memories. They are meant for the 
 | `group_update` | Creates or renames a group of users, adds or removes members. |
 | `brain_settings` | Sets what the AI may read and write in a brain, and which groups it is opened to. |
 | `user_settings` | Sets a user's access to the brains opened to their groups. |
+
+## What the PrivateBrain tools can do
+
+PrivateBrain cannot anonymize from Claude: drop your file on https://crystalbrain.ai/privatebrain/app first, then give Claude the anonymized one. Claude never receives the real values.
+
+| Tool | What it does |
+| --- | --- |
+| `credits_get` | Read only. Your credits left, and the price of a swap back. |
+| `mappings_list` | Read only. Lists your saved mappings, by name and size, never their values. |
+| `swap_back` | Spends credits (15 per 1,000 words, 15 at least). Makes a link to a document with the real values put back; it opens only in your browser, signed in, for one hour. |
+| `secrets_list` | Read only. Lists the API keys you keep in PrivateBrain, by name, never their values. |
+| `secret_request` | Calls an outside API with one of those keys, only on the hosts you allowed for it. Unless you set the key to read only, the call can create, change or delete data in that service. Claude never sees the key. |
+
+## What the FutureBrain tools can do
+
+| Tool | What it does |
+| --- | --- |
+| `models_list`, `credits_get` | Read only. The models and their prices; your credits left. |
+| `experiment_list`, `experiment_get` | Read only. Lists your experiments, reads one with its scores. |
+| `experiment_create` | Spends credits. Sends your prompts and inputs to the AI models you choose and scores the answers, up to a cap (500 credits by default, 2,000 at most). |
+| `experiment_stop` | Stops an experiment. Runs already started still finish and are charged. |
+
+PrivateBrain and FutureBrain share the same credits (1 credit = $0.01). No tool can buy credits.
 
 ## License
 

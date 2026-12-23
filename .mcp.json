@@ -3,6 +3,14 @@
     "crystalbrain": {
       "type": "http",
       "url": "https://crystalbrain.ai/api/mcp"
+    },
+    "privatebrain": {
+      "type": "http",
+      "url": "https://crystalbrain.ai/api/privatebrain/mcp"
+    },
+    "futurebrain": {
+      "type": "http",
+      "url": "https://crystalbrain.ai/api/futurebrain/mcp"
     }
   }
 }
